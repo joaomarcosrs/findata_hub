@@ -1,0 +1,241 @@
+version: 1
+
+company:
+  ticker: B3SA3
+  file: "Dados Trimestrais - Nova Segmentação.xlsx"
+  short_name: B3
+  currency: BRL
+  unit_scale: 1000 # Valores reportados em R$ milhares
+
+income_statement:
+  sheet: "IS (New Seg)"
+  default_language: pt
+  label_pt_column: 0
+  label_en_column: 1
+  quarter_regex: "^[1-4]T\\d{2}$" # Captura apenas trimestres; ignora colunas anuais (2020..2024)
+  sign_convention: "signed_accounting" # Células já trazem sinal algébrico (+/-) pronto para soma
+
+  normalization:
+    strip_nbsp: true
+    trim_whitespace: true
+    empty_as_zero: true
+
+  # Delimita estritamente o bloco societário principal (ignora quadros gerenciais abaixo)
+  stop_before_label: "Ajustes no EBITDA"
+
+  reconciliation:
+    target_label: "Lucro (prejuízo) líquido do período"
+    tolerance: 1.0 # Tolerância de R$ 1 mil por arredondamento na planilha original
+
+  # Mapeamento: (origin, label) -> Conta Padrão CVM + Leverage
+  leaves:
+    # 1. Receita Bruta - Mercados
+    - label: "Derivativos"
+      label_en: "Derivatives"
+      origin: "Mercados"
+      cvm_code: "3.01.01"
+      leverage: C
+    - label: "Renda Variável"
+      label_en: "Equities"
+      origin: "Mercados"
+      cvm_code: "3.01.01"
+      leverage: C
+    - label: "Renda Fixa e Crédito"
+      label_en: "Fixed Income and Credit"
+      origin: "Mercados"
+      cvm_code: "3.01.01"
+      leverage: C
+    - label: "Empréstimo de Ativos"
+      label_en: "Securities Lending"
+      origin: "Mercados"
+      cvm_code: "3.01.01"
+      leverage: C
+
+    # 1. Receita Bruta - Soluções para Mercado de Capitais
+    - label: "Dados para Mercado de Capitais"
+      label_en: "Data for Capital Markets"
+      origin: "Soluções para Mercado de Capitais"
+      cvm_code: "3.01.01"
+      leverage: C
+    - label: "Depositária para Mercado à Vista"
+      label_en: "Depository for Cash Equities"
+      origin: "Soluções para Mercado de Capitais"
+      cvm_code: "3.01.01"
+      leverage: C
+    - label: "Listagem e Soluções para Emissores"
+      label_en: "Listing and Solutions for Issuers"
+      origin: "Soluções para Mercado de Capitais"
+      cvm_code: "3.01.01"
+      leverage: C
+
+    # 1. Receita Bruta - Soluções Analíticas de Dados
+    - label: "Veículos e Imobiliário"
+      label_en: "Vehicles and Real Estate"
+      origin: "Soluções Analíticas de Dados"
+      cvm_code: "3.01.01"
+      leverage: C
+    - label: "Plataformas e Dados Analíticos"
+      label_en: "Platforms and Analytics"
+      origin: "Soluções Analíticas de Dados"
+      cvm_code: "3.01.01"
+      leverage: C
+
+    # 1. Receita Bruta - Tecnologia e Plataformas & Outras
+    - label: "Tecnologia"
+      label_en: "Technology"
+      origin: "Tecnologia e Plataformas"
+      cvm_code: "3.01.01"
+      leverage: C
+    - label: "Serviços de Apoio ao Mercado"
+      label_en: "Market Support Services"
+      origin: "Tecnologia e Plataformas"
+      cvm_code: "3.01.01"
+      leverage: C
+    - label: "Outros"
+      label_en: "Other"
+      origin: "Tecnologia e Plataformas"
+      cvm_code: "3.01.01"
+      leverage: C
+    - label: "Reversão de provisões e recuperação de despesas"
+      label_en: "Reversal of provision and recovery of expenses"
+      origin: "Outras Receitas Operacionais"
+      cvm_code: "3.01.01"
+      leverage: C
+
+    # 2. Deduções da Receita
+    - label: "PIS e Cofins"
+      label_en: "PIS and Cofins"
+      origin: "Deduções da receita"
+      cvm_code: "3.01.02"
+      leverage: D
+    - label: "Impostos sobre serviços"
+      label_en: "Service tax"
+      origin: "Deduções da receita"
+      cvm_code: "3.01.02"
+      leverage: D
+
+    # 3. Despesas Operacionais
+    - label: "Pessoal e encargos"
+      label_en: "Personnel"
+      origin: "Despesas"
+      cvm_code: "3.04.02"
+      leverage: D
+    - label: "Processamento de dados"
+      label_en: "Data processing"
+      # 4T25 passou a usar "Tecnologia da informação" na planilha.
+      label_aliases:
+        - "Tecnologia da informação"
+      origin: "Despesas"
+      cvm_code: "3.04.02"
+      leverage: D
+    - label: "Depreciação e amortização"
+      label_en: "Depreciation and amortization"
+      origin: "Despesas"
+      cvm_code: "3.04.02"
+      leverage: D
+    - label: "Atrelada ao faturamento"
+      label_en: "Revenue-linked expense"
+      origin: "Despesas"
+      cvm_code: "3.04.01"
+      leverage: D
+    - label: "Serviços de terceiros"
+      label_en: "Third-party services"
+      origin: "Despesas"
+      cvm_code: "3.04.02"
+      leverage: D
+    - label: "Manutenção em geral"
+      label_en: "Maintenance"
+      origin: "Despesas"
+      cvm_code: "3.04.02"
+      leverage: D
+    - label: "Comunicações"
+      label_en: "Communication"
+      origin: "Despesas"
+      cvm_code: "3.04.02"
+      leverage: D
+    - label: "Promoção e divulgação"
+      label_en: "Marketing"
+      origin: "Despesas"
+      cvm_code: "3.04.01"
+      leverage: D
+    - label: "Impostos e taxas"
+      label_en: "Taxes"
+      origin: "Despesas"
+      cvm_code: "3.04.02"
+      leverage: D
+    - label: "Honorários do conselho/comitês"
+      label_en: "Board and committee members' compensation"
+      origin: "Despesas"
+      cvm_code: "3.04.02"
+      leverage: D
+    - label: "Relacionadas à combinação com a Cetip"
+      label_en: "Related to the combination with Cetip"
+      origin: "Despesas"
+      cvm_code: "3.04.05"
+      leverage: D
+    - label: "Diversas"
+      label_en: "Others"
+      origin: "Despesas"
+      cvm_code: "3.04.02"
+      leverage: D
+
+    # 4. Impairment e Equivalência Patrimonial
+    - label: "Redução ao valor recuperável de ativos (impairment)"
+      label_en: "Impairment"
+      origin: "Resultado não operacional / Equivalência"
+      cvm_code: "3.04.05"
+      leverage: D
+    - label: "Resultado de equivalência patrimonial"
+      label_en: "Equity in income of investees"
+      origin: "Resultado não operacional / Equivalência"
+      cvm_code: "3.04.06"
+      leverage: C
+    - label: "Descontinuidade do método de equivalência patrimonial"
+      label_en: "Discontinuity of the equity method"
+      origin: "Resultado não operacional / Equivalência"
+      cvm_code: "3.04.06"
+      leverage: C
+    - label: "Resultado de alienação de investimentos em coligadas"
+      label_en: "Gain on disposal of investment in associate"
+      origin: "Resultado não operacional / Equivalência"
+      cvm_code: "3.04.04"
+      leverage: C
+
+    # 5. Resultado Financeiro
+    - label: "Receitas financeiras"
+      label_en: "Financial income"
+      origin: "Resultado financeiro"
+      cvm_code: "3.06.01"
+      leverage: C
+    - label: "Despesas financeiras"
+      label_en: "Financial expenses"
+      origin: "Resultado financeiro"
+      cvm_code: "3.06.02"
+      leverage: D
+    - label: "Alienação das ações do CME Group"
+      label_en: "Divestment from CME Group shares"
+      origin: "Resultado financeiro"
+      cvm_code: "3.06.01"
+      leverage: C
+    - label: "Variações cambiais líquidas"
+      label_en: "Net FX variation"
+      origin: "Resultado financeiro"
+      cvm_code: "3.06.02"
+      leverage: C
+
+    # 6. Tributos sobre o Lucro e Operações Descontinuadas
+    - label: "Corrente"
+      label_en: "Current"
+      origin: "Imposto de renda e contribuição social"
+      cvm_code: "3.08.01"
+      leverage: D
+    - label: "Diferido"
+      label_en: "Deferred"
+      origin: "Imposto de renda e contribuição social"
+      cvm_code: "3.08.02"
+      leverage: D
+    - label: "Resultado líquido das operações descontinuadas"
+      label_en: "Net result from discontinued operations"
+      origin: "Operações Descontinuadas"
+      cvm_code: "3.10"
+      leverage: C

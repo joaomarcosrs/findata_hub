@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@rehydra/opencode": "^0.17.0"
+  }
+}

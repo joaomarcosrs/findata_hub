@@ -1,0 +1,15 @@
+cvm_code,level_1_block,level_2_cvm_group,default_leverage,spreadsheet_account_examples
+03.01,Receita de Vendas,Receita Líquida de Vendas e/ou Serviços,C,"Receita de vendas, líquida"
+03.01.01,Receita de Vendas,Receita Bruta de Vendas e/ou Serviços,C,"Derivativos, Renda Variável, Tecnologia"
+03.01.02,Receita de Vendas,Deduções da Receita Bruta,D,"PIS e Cofins, Impostos sobre serviços"
+03.02,Custos,Custo dos Bens e/ou Serviços Vendidos (CPV/CSP),D,Custo dos produtos vendidos
+03.04.01,Despesas/Receitas Op.,Despesas com Vendas,D,"Atrelada ao faturamento, Promoção"
+03.04.02,Despesas/Receitas Op.,Despesas Gerais e Administrativas,D,"Pessoal, Processamento de dados, D&A"
+03.04.04,Despesas/Receitas Op.,Outras Receitas Operacionais,C,Alienação de investimentos em coligadas
+03.04.05,Despesas/Receitas Op.,Outras Despesas Operacionais,D,"Impairment, Cetip; Brumadinho, P&D"
+03.04.06,Despesas/Receitas Op.,Resultado de Equivalência Patrimonial,C,Equivalência patrimonial
+03.06.01,Resultado Financeiro,Receitas Financeiras,C,"Receitas financeiras, Ações CME"
+03.06.02,Resultado Financeiro,Despesas Financeiras,D,"Despesas financeiras, Variação cambial (B3/Vale)"
+03.08.01,Tributos sobre o Lucro,Imposto de Renda e Contribuição Social — Corrente,D,IR/CSLL Corrente
+03.08.02,Tributos sobre o Lucro,Imposto de Renda e Contribuição Social — Diferido,D,IR/CSLL Diferido
+3.10,Operações Descontinuadas,Resultado Líquido das Operações Descontinuadas,C,Operações descontinuadas

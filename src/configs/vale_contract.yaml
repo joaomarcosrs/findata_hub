@@ -1,0 +1,109 @@
+version: 1
+
+company:
+  ticker: VALE3
+  file: "Desempenho da Vale no 4T25 e 2025 - xls.xlsx"
+  short_name: Vale
+  currency: USD
+  unit_scale: 1000000 # Valores reportados em US$ milhões
+
+income_statement:
+  sheet: "Anexo 1 Demonstrações de result"
+  default_language: pt
+  label_pt_column: 2
+  label_en_column: 1
+  quarter_regex: "^[1-4]T\\d{2}$" # Seleciona 1T21..4T25 e ignora colunas anuais 2017..2025
+  sign_convention: "signed_accounting" # Células já trazem sinal algébrico (+/-) pronto para soma
+  result_scope: "continuing_operations"
+
+  normalization:
+    strip_nbsp: true # Essencial: rótulos e células vazias da Vale contêm '\xa0'
+    trim_whitespace: true
+    empty_as_zero: true
+
+  stop_before_label: "Operações descontinuadas"
+
+  reconciliation:
+    target_label: "Lucro líquido das operações continuadas"
+    tolerance: 0.01
+
+  leaves:
+    # 1. Receita Líquida e Custos
+    - label: "Receita de vendas, líquida"
+      label_en: "Net operating revenue"
+      origin: "Operacional"
+      cvm_code: "3.01"
+      leverage: C
+    - label: "Custo dos produtos vendidos e serviços prestados"
+      label_en: "Cost of goods sold and services rendered"
+      origin: "Operacional"
+      cvm_code: "3.02"
+      leverage: D
+
+    # 2. Despesas Operacionais
+    - label: "Despesas com vendas e administrativas"
+      label_en: "Selling and administrative expenses"
+      origin: "Despesas Operacionais"
+      cvm_code: "3.04.01"
+      leverage: D
+    - label: "Pesquisa e desenvolvimento"
+      label_en: "Research and development"
+      origin: "Despesas Operacionais"
+      cvm_code: "3.04.02"
+      leverage: D
+    - label: "Despesas pré-operacionais e de parada de operação"
+      label_en: "Pre-operating and operational stoppage"
+      origin: "Despesas Operacionais"
+      cvm_code: "3.04.05"
+      leverage: D
+    - label: "Brumadinho"
+      label_en: "Brumadinho"
+      origin: "Despesas Operacionais"
+      cvm_code: "3.04.05"
+      leverage: D
+    - label: "Outras despesas operacionais, líquida"
+      label_en: "Other operational expenses, net"
+      origin: "Despesas Operacionais"
+      cvm_code: "3.04.05"
+      leverage: D
+    - label: "Redução ao valor recuperável e baixas de ativos não circulantes"
+      label_en: "Impairment reversal (impairment and disposals) of non-current assets, net"
+      origin: "Despesas Operacionais"
+      cvm_code: "3.04.05"
+      leverage: D
+
+    # 3. Resultado Financeiro (mantido na ordem exata da planilha: linhas 15 a 17)
+    - label: "Receitas financeiras"
+      label_en: "Financial income"
+      origin: "Resultado Financeiro"
+      cvm_code: "3.06.01"
+      leverage: C
+    - label: "Despesas financeiras"
+      label_en: "Financial expenses"
+      origin: "Resultado Financeiro"
+      cvm_code: "3.06.02"
+      leverage: D
+    - label: "Outros itens financeiros, líquido"
+      label_en: "Other financial items, net"
+      origin: "Resultado Financeiro"
+      cvm_code: "3.06.02"
+      leverage: D
+
+    # 4. Equivalência Patrimonial (linha 18)
+    - label: "Resultado de participações e outros resultados em coligadas e joint ventures"
+      label_en: "Equity results and other results in associates and joint ventures"
+      origin: "Equivalência Patrimonial"
+      cvm_code: "3.04.06"
+      leverage: C
+
+    # 5. Tributos sobre o Lucro (linhas 20 e 21)
+    - label: "Tributo corrente"
+      label_en: "Current tax"
+      origin: "IRPJ e CSLL"
+      cvm_code: "3.08.01"
+      leverage: D
+    - label: "Tributo diferido"
+      label_en: "Deferred tax"
+      origin: "IRPJ e CSLL"
+      cvm_code: "3.08.02"
+      leverage: D
